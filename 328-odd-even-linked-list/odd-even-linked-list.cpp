@@ -11,49 +11,23 @@
 class Solution {
 public:
     ListNode* oddEvenList(ListNode* head) {
-
-        if (head == nullptr) {
+        if(head==nullptr || head->next==nullptr){
             return head;
         }
+        ListNode* odd=head;
+        ListNode* even=head->next;
+        ListNode* evenHead=head->next;
+        while(even!=nullptr && even->next!=nullptr){
+            odd->next=odd->next->next;
+            even->next=even->next->next;
 
-        vector<int> arr;
-
-        // Odd position nodes
-        ListNode* temp = head;
-
-        while (temp != nullptr) {
-            arr.push_back(temp->val);
-
-            if (temp->next != nullptr) {
-                temp = temp->next->next;
-            } else {
-                break;
-            }
+            odd=odd->next;
+            even=even->next;
+           
         }
-
-        // Even position nodes
-        temp = head->next;
-
-        while (temp != nullptr) {
-            arr.push_back(temp->val);
-
-            if (temp->next != nullptr) {
-                temp = temp->next->next;
-            } else {
-                break;
-            }
-        }
-
-        // Put vector values back into linked list
-        int i = 0;
-        temp = head;
-
-        while (temp != nullptr) {
-            temp->val = arr[i];
-            i++;
-            temp = temp->next;
-        }
-
+      
+        odd->next=evenHead;
         return head;
-    }
+    } 
+    
 };
