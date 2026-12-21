@@ -32,12 +32,11 @@ public:
         int left = height(root->left);
         int right = height(root->right);
 
-        if(abs(left - right) <= 1 &&
-           isBalanced(root->left) &&
-           isBalanced(root->right)) {
-            return true;
+        if(abs(left - right) > 1) {
+            return false;
         }
 
-        return false;
+        return isBalanced(root->left) &&
+               isBalanced(root->right);
     }
 };
